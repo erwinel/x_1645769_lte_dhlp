@@ -172,12 +172,11 @@ var FlowMarkdownGenerator = (function() {
                     prevName = nextName;
                     break;
                 case 'Subflow':
-                    markdownLines.push('    ' + prevName + ' ==> ' + nextName + '[["' + item.order.display_value + ((item.comment == '') ? '. Execute Sub-flow:\\n' + item.heading : '. ' + item.heading + ':\\n' + item.comment) + '"\\]');
+                    markdownLines.push('    ' + prevName + ' ==> ' + nextName + '[["' + item.order.display_value + ((item.comment == '') ? '. Execute Subflow:\\n' + item.heading : '. ' + item.heading + ':\\n' + item.comment) + '"]]');
                     prevName = nextName;
                     break;
                 case 'Wait For Condition':
                     markdownLines.push('    ' + prevName + ' ==> ' + nextName + '(("' + item.order.display_value + '. ' + item.heading + ((item.comment == '') ? '"))' : ':\\n' + item.comment + '"))'));
-                    markdown += prevName + '(("' + item.heading + '"))';
                     break;
                 case 'End':
                     markdownLines.push('    ' + prevName + ' ==> ' + nextName + '((("' + item.order.display_value + '. ' + item.heading + ((item.comment == '') ? '")))' : ':\\n' + item.comment + '")))'));
@@ -341,13 +340,13 @@ var FlowMarkdownGenerator = (function() {
         <sys_created_by>lerwine</sys_created_by>
         <sys_created_on>2026-10-02 20:44:00</sys_created_on>
         <sys_id>5eae97b71bef0b50d7faeca8624bcbf0</sys_id>
-        <sys_mod_count>6</sys_mod_count>
+        <sys_mod_count>8</sys_mod_count>
         <sys_name>FlowMarkdownGenerator</sys_name>
         <sys_package display_value="Lenny's SN Dev Helper" source="x_1645769_lte_dhlp">72ff470d839483107092ac80ceaad351</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Lenny's SN Dev Helper">72ff470d839483107092ac80ceaad351</sys_scope>
         <sys_update_name>sys_script_include_5eae97b71bef0b50d7faeca8624bcbf0</sys_update_name>
         <sys_updated_by>lerwine</sys_updated_by>
-        <sys_updated_on>2026-10-02 21:06:23</sys_updated_on>
+        <sys_updated_on>2026-10-03 06:49:20</sys_updated_on>
     </sys_script_include>
 </record_update>

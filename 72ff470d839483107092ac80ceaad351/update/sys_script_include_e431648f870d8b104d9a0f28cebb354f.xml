@@ -14,8 +14,65 @@ var TableMarkdownGenerator = (function() {
     /** @type {TableMarkdownGeneratorConstructor} */
     var TableMarkdownGeneratorConstructor = Class.create();
 
-    var whiteSpaceRe = / \s*|(?! )\s+/g;
-    var newLineRe = /\r?\n/g;
+    // sys_ui_form
+
+    /**
+     * @param {GlideRecordSecure} glideRecord - sys_ui_form
+     * @param {MarkdownGenerationContext} context
+     * @returns {string}
+     */
+    function getFormMarkdown(glideRecord, context) {
+        var markdownLines = [];
+        var multiLineStack = [];
+        context.pushDisplayValueListItem(glideRecord.view);
+        var sectionGr = new GlideRecord('sys_ui_form_section');
+        sectionGr.addQuery('sys_ui_form', glideRecord.getUniqueValue());
+        sectionGr.query();
+        /*
+<xml>
+<sys_ui_form>
+<name>x_g_doj_access_mgt_account_access_change</name>
+<roles/>
+<sys_class_name>sys_ui_form</sys_class_name>
+<sys_created_by>lerwine</sys_created_by>
+<sys_created_on>2026-09-30 20:06:31</sys_created_on>
+<sys_domain>global</sys_domain>
+<sys_domain_path>/</sys_domain_path>
+<sys_id>3d534557872b0350a401fd18cebb3564</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_name>x_g_doj_access_mgt_account_access_change</sys_name>
+<sys_overrides/>
+<sys_package display_value="POMS Access Management" source="x_g_doj_access_mgt">5d0397b11bd57210c798a97ae54bcbb1</sys_package>
+<sys_policy/>
+<sys_scope display_value="POMS Access Management">5d0397b11bd57210c798a97ae54bcbb1</sys_scope>
+<sys_update_name>sys_ui_form_sections_3d534557872b0350a401fd18cebb3564</sys_update_name>
+<sys_updated_by>lerwine</sys_updated_by>
+<sys_updated_on>2026-09-30 20:06:31</sys_updated_on>
+<sys_user/>
+<view display_value="Default view" name="NULL">Default view</view>
+<view_name/>
+</sys_ui_form>
+</xml>
+
+shown below.
+<xml>
+<sys_ui_form_section>
+<position>0</position>
+<sys_created_by>lerwine</sys_created_by>
+<sys_created_on>2026-09-30 20:06:31</sys_created_on>
+<sys_domain>global</sys_domain>
+<sys_domain_path>/</sys_domain_path>
+<sys_id>f9534557872b0350a401fd18cebb356b</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_overrides/>
+<sys_ui_form display_value="x_g_doj_access_mgt_account_access_change" name="x_g_doj_access_mgt_account_access_change" view="Default view" sys_domain="global">3d534557872b0350a401fd18cebb3564</sys_ui_form>
+<sys_ui_section display_value="" name="x_g_doj_access_mgt_account_access_change" caption="NULL" view="Default view" sys_domain="global">882227fd87c30f104d9a0f28cebb3533</sys_ui_section>
+<sys_updated_by>lerwine</sys_updated_by>
+<sys_updated_on>2026-09-30 20:06:31</sys_updated_on>
+</sys_ui_form_section>
+</xml>
+        */
+    }
 
     /**
      * @param {GlideRecordSecure} tableGlideRecord - sys_db_object
@@ -366,7 +423,7 @@ var TableMarkdownGenerator = (function() {
                 if (nameAndExtension.extension !== '.md')
                     fileName = nameAndExtension.base_name + '.md';
             } else
-                fileName = MarkdownGenerationContext.convertToFileName(sourceGlideRecord.getDisplayValue()) + '-Table.md';
+                fileName = MarkdownGenerationContext.convertToFileName(sourceGlideRecord.getDisplayValue()) + '-Table .md';
 
             var userSysId = gs.getUserID();
             var attachment = new GlideSysAttachment();
@@ -470,13 +527,13 @@ var TableMarkdownGenerator = (function() {
         <sys_created_by>lerwinesa</sys_created_by>
         <sys_created_on>2026-05-28 16:22:21</sys_created_on>
         <sys_id>e431648f870d8b104d9a0f28cebb354f</sys_id>
-        <sys_mod_count>62</sys_mod_count>
+        <sys_mod_count>63</sys_mod_count>
         <sys_name>TableMarkdownGenerator</sys_name>
         <sys_package display_value="Lenny's SN Dev Helper" source="x_1645769_lte_dhlp">72ff470d839483107092ac80ceaad351</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Lenny's SN Dev Helper">72ff470d839483107092ac80ceaad351</sys_scope>
         <sys_update_name>sys_script_include_e431648f870d8b104d9a0f28cebb354f</sys_update_name>
         <sys_updated_by>lerwine</sys_updated_by>
-        <sys_updated_on>2026-10-02 21:29:16</sys_updated_on>
+        <sys_updated_on>2026-10-18 01:43:23</sys_updated_on>
     </sys_script_include>
 </record_update>
