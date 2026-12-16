@@ -11,14 +11,14 @@
         <sys_created_by>lerwinesa</sys_created_by>
         <sys_created_on>2026-06-26 22:25:18</sys_created_on>
         <sys_id>066a075487314b104d9a0f28cebb35e3</sys_id>
-        <sys_mod_count>14</sys_mod_count>
+        <sys_mod_count>15</sys_mod_count>
         <sys_name>x_1645769_lte_dhlp.flow_md_mappings</sys_name>
         <sys_package display_value="Lenny's SN Dev Helper" source="x_1645769_lte_dhlp">72ff470d839483107092ac80ceaad351</sys_package>
         <sys_policy/>
         <sys_scope display_value="Lenny's SN Dev Helper">72ff470d839483107092ac80ceaad351</sys_scope>
         <sys_update_name>sys_properties_066a075487314b104d9a0f28cebb35e3</sys_update_name>
         <sys_updated_by>lerwine</sys_updated_by>
-        <sys_updated_on>2026-12-16 16:59:57</sys_updated_on>
+        <sys_updated_on>2026-12-16 22:03:47</sys_updated_on>
         <type>string</type>
         <value>[&#13;
     {&#13;
@@ -262,9 +262,16 @@
     {&#13;
         "display_name": "Modify User Access",&#13;
         "internal_name": "modify_user_access",&#13;
-        "sys_id": "9fd1e64a87f3fe104d9a0f28cebb3505",&#13;
+        "sys_id": "3515550887d99b50a401fd18cebb3530",&#13;
         "folder": "custom-applications/access_mgt",&#13;
         "file_link": "Modify-User-Access-Flow.md"&#13;
+    },&#13;
+    {&#13;
+        "display_name": "Modify User Access - Create Fulfillment RITM",&#13;
+        "internal_name": "modify_user_access__create_fulfillment_ritm",&#13;
+        "sys_id": "bc37e50c879d9b50a401fd18cebb3584",&#13;
+        "folder": "custom-applications/access_mgt",&#13;
+        "file_link": "Modify-User-Access---Create-Fulfillment-RITM-SubFlow.md"&#13;
     },&#13;
     {&#13;
         "display_name": "Modify User Access from Manual Input",&#13;
