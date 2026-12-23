@@ -68,6 +68,7 @@ var FlowMarkdownGenerator = (function() {
         });
         // https://usmskdev2.servicenowservices.com/now/nav/ui/classic/params/target/sys_db_object.do%3Fsys_id%3Dsys_hub_flow_logic%26sysparm_refkey%3Dname
         // https://usmskdev2.servicenowservices.com/now/nav/ui/classic/params/target/sys_db_object.do%3Fsys_id%3Dsys_hub_flow_logic_instance_v2%26sysparm_refkey%3Dname
+        // https://usmskdev2.servicenowservices.com/now/nav/ui/classic/params/target/sys_db_object.do%3Fsys_id%3Dsys_hub_flow_logic_instance_v2%26sysparm_refkey%3Dname
         ['sys_hub_flow_logic', 'sys_hub_flow_logic_instance_v2'].forEach(function(tableName) {
             var gr = new GlideRecord(tableName);
             gr.addQuery('flow', flowSysId);
@@ -147,6 +148,8 @@ var FlowMarkdownGenerator = (function() {
         context.pushDisplayValueListItem(sourceGlideRecord.access, markdownLines, multiLineStack);
         context.pushValueListItem(sourceGlideRecord.internal_name, markdownLines, multiLineStack);
         context.pushDisplayValueListItem(sourceGlideRecord.run_as, markdownLines, multiLineStack);
+        context.pushDisplayValueListItem(sourceGlideRecord.run_with_roles, markdownLines, multiLineStack);
+        
         markdownLines.push("- **Link:** [Dev](https://usmskdev2.servicenowservices.com/sys_hub_flow?sys_id=" + flowSysId + ")");
         context.pushCodeBlockListItem(sourceGlideRecord.description, 'html', multiLineStack);
         context.pushMultiLineItems(multiLineStack, markdownLines);
@@ -198,9 +201,12 @@ var FlowMarkdownGenerator = (function() {
         stageGr.addActiveQuery();
         stageGr.query();
         if (stageGr.next()) {
-            markdownLines.push('', '## Flow Stages', '', '| Label | Value | Always show | Order |', '| ----- | ----- | ----------- | ----- |');
+            markdownLines.push('', '## Flow Stages', '', '| Label | Value | Duration | Always show | Order |', '| ----- | ----- | -------- | ----------- | ----- |');
             do {
-                markdownLines.push('| ' + MarkdownGenerationContext.minimalEscapeForTableCellMarkdown(stageGr.getValue('label')) + ' | ' + MarkdownGenerationContext.minimalEscapeForTableCellMarkdown(stageGr.getDisplayValue('value')) + ' | ' + stageGr.getDisplayValue('always_show') +
+                var duration = gs.nil(stageGr.duration) ? 0 : new GlideDateTime(stageGr.duration.getValue()).getNumericValue();
+                markdownLines.push('| ' + MarkdownGenerationContext.minimalEscapeForTableCellMarkdown(stageGr.getValue('label')) + ' | ' + MarkdownGenerationContext.minimalEscapeForTableCellMarkdown(stageGr.getDisplayValue('value')) +
+                    ' | ' + ((duration == 0) ? "*0 Days*" : new GlideDuration(duration).getDisplayValue()) +
+                    ' | ' + stageGr.getDisplayValue('always_show') +
                     ' | ' + stageGr.getDisplayValue('order') + ' |');
             } while (stageGr.next());
         }
@@ -262,7 +268,7 @@ var FlowMarkdownGenerator = (function() {
                 if (nameAndExtension.extension !== '.md')
                     fileName = nameAndExtension.base_name + '.md';
             } else
-                fileName = MarkdownGenerationContext.convertToFileName(sourceGlideRecord.getDisplayValue()) + '-Flow.md';
+                fileName = MarkdownGenerationContext.convertToFileName(sourceGlideRecord.getDisplayValue() + '-' + sourceGlideRecord.getDisplayValue('type')) + '.md';
 
             var userSysId = gs.getUserID();
             var attachment = new GlideSysAttachment();
@@ -340,13 +346,13 @@ var FlowMarkdownGenerator = (function() {
         <sys_created_by>lerwine</sys_created_by>
         <sys_created_on>2026-10-02 20:44:00</sys_created_on>
         <sys_id>5eae97b71bef0b50d7faeca8624bcbf0</sys_id>
-        <sys_mod_count>8</sys_mod_count>
+        <sys_mod_count>11</sys_mod_count>
         <sys_name>FlowMarkdownGenerator</sys_name>
         <sys_package display_value="Lenny's SN Dev Helper" source="x_1645769_lte_dhlp">72ff470d839483107092ac80ceaad351</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Lenny's SN Dev Helper">72ff470d839483107092ac80ceaad351</sys_scope>
         <sys_update_name>sys_script_include_5eae97b71bef0b50d7faeca8624bcbf0</sys_update_name>
         <sys_updated_by>lerwine</sys_updated_by>
-        <sys_updated_on>2026-10-03 06:49:20</sys_updated_on>
+        <sys_updated_on>2026-12-17 21:37:26</sys_updated_on>
     </sys_script_include>
 </record_update>
