@@ -333,7 +333,11 @@
         context.pushListItemIfTrue(recordProducerGr.mandatory_attachment, markdownLines);
         context.pushListItemIfTrue(recordProducerGr.no_save_as_draft, markdownLines);
         var cat_item_sys_id = recordProducerGr.getValue('sys_id');
-        markdownLines.push('- **Links:** [Dev](' + MarkdownGenerationContext.getInstanceUrl('nav_to.do?uri=sc_cat_item_producer.do?sys_id=' + cat_item_sys_id) + ')');
+        markdownLines.push(
+            '- **Links:**',
+            '  - [Catalog Item](' + MarkdownGenerationContext.getInstanceUrl('now/nav/ui/classic/params/target/sc_cat_item_producer.do?sys_id=' + cat_item_sys_id) + ')',
+            '  - [New Request](' + MarkdownGenerationContext.getInstanceUrl('esc?id=sc_cat_item&sys_id=' + cat_item_sys_id) + ')'
+        );
         context.pushMultiLineItems(multiLineStack, markdownLines);
 
         markdownLines.push('', '_______________________________________________');
@@ -401,7 +405,11 @@
         context.pushListItemIfTrue(catItemGr.no_attachment_v2, markdownLines);
         context.pushListItemIfTrue(catItemGr.mandatory_attachment, markdownLines);
         var cat_item_sys_id = catItemGr.getValue('sys_id');
-        markdownLines.push('- **Links:** [Dev](' + MarkdownGenerationContext.getInstanceUrl('nav_to.do?uri=sc_cat_item.do?sys_id=' + cat_item_sys_id) + ')');
+        markdownLines.push(
+            '- **Links:**',
+            '  - [Catalog Item](' + MarkdownGenerationContext.getInstanceUrl('now/nav/ui/classic/params/target/sc_cat_item.do?sys_id=' + cat_item_sys_id) + ')',
+            '  - [New Request](' + MarkdownGenerationContext.getInstanceUrl('esc?id=sc_cat_item&sys_id=' + cat_item_sys_id) + ')'
+        );
         context.pushMultiLineItems(multiLineStack, markdownLines);
 
         markdownLines.push('', '_______________________________________________');
@@ -444,7 +452,7 @@
         context.pushDisplayValueListItem(varSetGr.layout, markdownLines, multiLineStack);
         context.pushDisplayValueListItem(varSetGr.description, markdownLines, multiLineStack);
         var var_set_sys_id = varSetGr.getValue('sys_id');
-        markdownLines.push('- **Links:** [Dev](' + MarkdownGenerationContext.getInstanceUrl('nav_to.do?uri=item_option_new_set.do?sys_id=' + var_set_sys_id) + ')');
+        markdownLines.push('- **Links:** [Catalog Item](' + MarkdownGenerationContext.getInstanceUrl('now/nav/ui/classic/params/target/item_option_new_set.do?sys_id=' + var_set_sys_id) + ')');
         context.pushMultiLineItems(multiLineStack, markdownLines);
 
         markdownLines.push('', '_______________________________________________');
@@ -749,13 +757,13 @@
         <sys_created_by>lerwinesa</sys_created_by>
         <sys_created_on>2026-06-04 22:14:00</sys_created_on>
         <sys_id>a5d11d9d1b19cf50c798a97ae54bcb5d</sys_id>
-        <sys_mod_count>108</sys_mod_count>
+        <sys_mod_count>109</sys_mod_count>
         <sys_name>ServiceCatalogMarkdownGenerator</sys_name>
         <sys_package display_value="Lenny's SN Dev Helper" source="x_1645769_lte_dhlp">72ff470d839483107092ac80ceaad351</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Lenny's SN Dev Helper">72ff470d839483107092ac80ceaad351</sys_scope>
         <sys_update_name>sys_script_include_a5d11d9d1b19cf50c798a97ae54bcb5d</sys_update_name>
         <sys_updated_by>lerwine</sys_updated_by>
-        <sys_updated_on>2026-10-02 20:49:23</sys_updated_on>
+        <sys_updated_on>2026-12-26 18:50:41</sys_updated_on>
     </sys_script_include>
 </record_update>
